@@ -10,7 +10,10 @@ module.exports = {
       method: "shell.run",
       params: {
         path: "app",
-        message: "git pull"
+        message: [
+			"git fetch origin",
+			"git pull --ff-only origin master"
+		]
       }
     },
     {
