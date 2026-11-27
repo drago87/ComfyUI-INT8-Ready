@@ -66,25 +66,23 @@ module.exports = {
     // ─────────────────────────────────────────────────────────────────────
     // linux nvidia  →  Python 3.12 + torch 2.10.0 + cu130
     // ─────────────────────────────────────────────────────────────────────
-    {
-      "when": "{{gpu === 'nvidia' && platform === 'linux'}}",
-      "method": "shell.run",
-      "params": {
-        "bluefairy": "off",
-        "venv": "{{args && args.venv ? args.venv : null}}",
-        "path": "{{args && args.path ? args.path : '.'}}",
-        "message": [
-          "uv pip install torch==2.10.0 torchvision==0.25.0 torchaudio==2.10.0 {{args && args.xformers ? 'xformers' : ''}} --index-url https://download.pytorch.org/whl/cu130 --force-reinstall",
-          "uv pip install triton",
-          // SageAttention: use the woct0rdho Windows abi3 wheel directly.
-          // abi3 tag = stable limited API → works on Python 3.10/3.11/3.12/3.13.
-          // cu130 + torch2.10.0andhigher.post5 = matches our torch 2.10.0+cu130 build.
-          "uv pip install https://github.com/woct0rdho/SageAttention/releases/download/v2.2.0-windows.post5/sageattention-2.2.0+cu130torch2.10.0andhigher.post5-cp310-abi3-win_amd64.whl",
-          "uv pip install flash-attn --extra-index-url https://comfy-org.github.io/wheels || echo \"[INFO] flash_attn: no compatible cp312/cu130 Linux wheel, skipped.\"",
-          "uv pip install numpy==1.26.4"
-        ]
-      }
-    },
+ 
+	{
+		"when": "{{gpu === 'nvidia' && platform === 'linux'}}",
+		"method": "shell.run",
+		"params": {
+			"bluefairy": "off",
+			"venv": "{{args && args.venv ? args.venv : null}}",
+			"path": "{{args && args.path ? args.path : '.'}}",
+			"message": [
+				"uv pip install torch==2.10.0 torchvision==0.25.0 torchaudio==2.10.0 {{args && args.xformers ? 'xformers' : ''}} --index-url https://download.pytorch.org/whl/cu130 --force-reinstall",
+				"uv pip install triton",
+				"uv pip install https://github.com/deepbeepmeep/SageAttention/releases/download/v2.2.0-linux.cg1/sageattention-2.2.0+cu130torch2.10.0.cg1-cp312-cp312-linux_x86_64.whl",
+				"uv pip install flash-attn --extra-index-url https://comfy-org.github.io/wheels || echo \"[INFO] flash_attn: no compatible cp312/cu130 Linux wheel, skipped.\"",
+				"uv pip install numpy==1.26.4"
+			]
+		}
+	},
     // linux rocm (amd)
     {
       "when": "{{platform === 'linux' && gpu === 'amd'}}",
